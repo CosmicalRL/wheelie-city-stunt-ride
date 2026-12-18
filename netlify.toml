@@ -1,0 +1,6 @@
+# The Vite build runs nitro with its Netlify preset: static assets land in `dist`
+# and the SSR server function in `.netlify/functions-internal`. There is no
+# `dist/client` directory, so publishing must point at `dist`.
+[build]
+  command = "bun run build"
+  publish = "dist"
