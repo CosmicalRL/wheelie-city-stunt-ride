@@ -1,23 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { mountGame } from "@/game/app";
+
+const TITLE = "Wheelie Kings — motorcycle wheelie stunt game";
+const DESCRIPTION =
+  "Hold the gas, find the sweet spot and ride the longest wheelie. Pull tricks, bank cash and unlock bikes in the garage.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const ref = useRef<HTMLDivElement>(null);
+  // The game is plain canvas + DOM code; React only gives it a place to live.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    return mountGame(el);
+  }, []);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <h1 className="sr-only">Wheelie Kings</h1>
+      <div ref={ref} />
+    </main>
   );
 }

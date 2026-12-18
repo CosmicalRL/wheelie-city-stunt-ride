@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- `src/game/` is framework-free TypeScript (canvas + DOM, its own injected CSS; no React, Tailwind or imports from outside the folder). Why: `scripts/build-html.sh` bundles it into the single HTML file the user shares, so it must run without the site.
